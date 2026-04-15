@@ -1,10 +1,19 @@
-// import files and packages up here
+const express = require("express");
+const morgan = require("morgan");
+const data = require("./data.json");
 
+const app = express();
+const port = 3000;
 
-// create your express server below
-var app;
+app.use(morgan("dev"));
+app.use(express.static(__dirname));
 
-// add your routes and middleware below
+app.get("/", (req, res) => {
+  res.status(200).sendFile(__dirname + "/index.html");
+});
 
-// finally export the express application
+app.get("/data", (req, res) => {
+  res.status(200).json(data);
+});
+
 module.exports = app;
